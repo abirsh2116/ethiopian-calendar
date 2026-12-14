@@ -4,337 +4,337 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#174b38">
-<title>Ethiopian Calendar 🇪🇹</title>
-
+<title>Ethiopian Calendar</title>
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f1f5f9;color:#172033;
 }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f5f2;
-  color: #24352b;
+header{
+ background:linear-gradient(120deg,#075b39,#12a36b);
+ color:white;text-align:center;padding:25px 12px;
 }
-
-header {
-  background: #174b38;
-  color: white;
-  padding: 25px 18px;
-  border-radius: 0 0 25px 25px;
+header h1{margin:0 0 8px}
+.container{max-width:850px;margin:20px auto;padding:12px}
+.card{
+ background:white;padding:18px;margin-bottom:16px;
+ border-radius:14px;box-shadow:0 3px 12px #0001;
 }
-
-header h2 {
-  margin: 0 0 20px;
+.today{text-align:center}
+.today h2{color:#07834d}
+.controls{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;margin-bottom:15px;
 }
-
-.today {
-  font-size: 27px;
-  font-weight: bold;
-  margin: 12px 0;
+button,select,input{
+ padding:11px;border:1px solid #d1d5db;
+ border-radius:8px;font-size:15px;
 }
-
-.container {
-  max-width: 500px;
-  margin: 20px auto;
-  padding: 12px;
+button{
+ background:#087c4b;color:white;border:0;
+ cursor:pointer;
 }
-
-.card {
-  background: white;
-  padding: 18px;
-  border-radius: 17px;
-  margin-bottom: 17px;
-  box-shadow: 0 3px 12px #00000010;
+button:active{opacity:.7}
+#calendar{
+ display:grid;grid-template-columns:repeat(7,1fr);
+ gap:5px;
 }
-
-.month {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+.cell{
+ background:#f1f5f9;min-height:65px;
+ border-radius:7px;text-align:center;
+ padding:8px 2px;font-size:14px;
 }
-
-.month h3 {
-  font-size: 19px;
-  text-align: center;
+.week{
+ background:#087c4b;color:white;
+ min-height:35px;font-weight:bold;
 }
-
-button {
-  border: none;
-  padding: 12px;
-  border-radius: 10px;
-  background: #e2eee5;
-  color: #174b38;
-  font-size: 17px;
-  cursor: pointer;
+.today-date{background:#b8f3d2;border:2px solid #07834d}
+.holiday{color:#dc2626;font-weight:bold}
+.small{font-size:11px;display:block;margin-top:5px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1;min-width:100px}
+input,select{width:100%;margin:5px 0}
+.result{
+ background:#e5f7ed;padding:12px;
+ margin-top:10px;border-radius:8px;
 }
-
-.week, .days {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  text-align: center;
-  gap: 4px;
-}
-
-.week {
-  margin: 12px 0;
-  font-size: 12px;
-  color: #68766d;
-}
-
-.days button {
-  padding: 12px 2px;
-  background: white;
-  color: #24352b;
-}
-
-.days button.today {
-  background: #174b38;
-  color: white;
-  font-weight: bold;
-}
-
-.days button.selected {
-  outline: 2px solid #e8bd4d;
-}
-
-input {
-  width: 100%;
-  padding: 13px;
-  margin: 10px 0;
-  border: 1px solid #ccc;
-  border-radius: 10px;
-  font-size: 16px;
-}
-
-.result {
-  color: #174b38;
-  font-weight: bold;
-  font-size: 19px;
-  margin-top: 12px;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #777;
-  font-size: 13px;
+h3{color:#087c4b}
+footer{text-align:center;padding:20px;color:#64748b}
+@media(max-width:450px){
+ .cell{min-height:52px;font-size:12px;padding:5px 1px}
+ .controls button{padding:9px 6px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <h2>🇪🇹 Ethiopian Calendar</h2>
-  <div>ዛሬ ቀን</div>
-  <div class="today" id="today"></div>
-  <div id="gregorian"></div>
+<h1>🇪🇹 Ethiopian Calendar</h1>
+<p>የኢትዮጵያ ካላንደር</p>
 </header>
 
 <div class="container">
 
-  <div class="card">
-    <div class="month">
-      <button onclick="changeMonth(-1)">❮</button>
-      <h3 id="monthTitle"></h3>
-      <button onclick="changeMonth(1)">❯</button>
-    </div>
+<div class="card today">
+<h3>የዛሬ ቀን</h3>
+<h2 id="todayEth">Loading...</h2>
+<p id="todayGreg"></p>
+</div>
 
-    <div class="week">
-      <span>እሑድ</span>
-      <span>ሰኞ</span>
-      <span>ማክሰኞ</span>
-      <span>ረቡዕ</span>
-      <span>ሐሙስ</span>
-      <span>ዓርብ</span>
-      <span>ቅዳሜ</span>
-    </div>
+<div class="card">
+<h3>📅 የኢትዮጵያ ካላንደር</h3>
+<div class="controls">
+<button onclick="changeMonth(-1)">❮ Previous</button>
+<strong id="monthTitle"></strong>
+<button onclick="changeMonth(1)">Next ❯</button>
+</div>
+<div id="calendar"></div>
+<div class="row" style="margin-top:12px">
+<button onclick="goToday()">Today</button>
+<select id="monthSelect" onchange="selectMonth()"></select>
+<input id="yearSelect" type="number" min="1" placeholder="Year">
+<button onclick="selectYear()">Go</button>
+</div>
+</div>
 
-    <div class="days" id="calendar"></div>
-  </div>
+<div class="card">
+<h3>🔄 Ethiopian to Gregorian</h3>
+<div class="row">
+<input id="ey" type="number" placeholder="Ethiopian Year">
+<select id="em"></select>
+<input id="ed" type="number" placeholder="Day">
+</div>
+<button onclick="convertToGreg()">Convert to Gregorian</button>
+<div id="gregResult" class="result">Result appears here</div>
+</div>
 
-  <div class="card">
-    <h3>🔄 ቀን መቀየሪያ</h3>
-    <p>Gregorian ቀን ምረጥ</p>
-    <input type="date" id="dateInput">
-    <div class="result" id="converted"></div>
-  </div>
+<div class="card">
+<h3>🔄 Gregorian to Ethiopian</h3>
+<div class="row">
+<input id="gy" type="number" placeholder="Gregorian Year">
+<input id="gm" type="number" min="1" max="12" placeholder="Month">
+<input id="gd" type="number" min="1" max="31" placeholder="Day">
+</div>
+<button onclick="convertToEth()">Convert to Ethiopian</button>
+<div id="ethResult" class="result">Result appears here</div>
+</div>
 
-  <div class="card">
-    <h3>📅 የኢትዮጵያ ወራት</h3>
-    <p>
-      መስከረም · ጥቅምት · ህዳር ·
-      ታህሳስ · ጥር · የካቲት ·
-      መጋቢት · ሚያዝያ · ግንቦት ·
-      ሰኔ · ሐምሌ · ነሐሴ · ጳጉሜ
-    </p>
-  </div>
+<div class="card">
+<h3>🎉 የኢትዮጵያ በዓላት</h3>
+<div id="holidays"></div>
+</div>
 
 </div>
 
 <footer>
-  Ethiopian Calendar 🇪🇹
-  <p>Made with HTML, CSS and JavaScript</p>
+<p>🇪🇹 Ethiopian Calendar Project</p>
+<p>Designed for Ethiopia ❤️</p>
 </footer>
 
 <script>
-const months = [
- "መስከረም", "ጥቅምት", "ህዳር",
- "ታህሳስ", "ጥር", "የካቲት",
- "መጋቢት", "ሚያዝያ", "ግንቦት",
- "ሰኔ", "ሐምሌ", "ነሐሴ", "ጳጉሜ"
+const months=[
+"መስከረም","ጥቅምት","ኅዳር","ታኅሣሥ",
+"ጥር","የካቲት","መጋቢት","ሚያዝያ",
+"ግንቦት","ሰኔ","ሐምሌ","ነሐሴ","ጳጉሜን"
 ];
 
-const ethFormat = new Intl.DateTimeFormat(
- "en-US-u-ca-ethiopic",
- {
-  year: "numeric",
-  month: "numeric",
-  day: "numeric"
- }
-);
+const weekdays=["እሑድ","ሰኞ","ማክሰኞ","ረቡዕ","ሐሙስ","ዓርብ","ቅዳሜ"];
 
-function getParts(date) {
- const parts = ethFormat.formatToParts(date);
- const result = {};
+const holidays=[
+ {m:1,d:1,n:"እንቁጣጣሽ"},
+ {m:1,d:17,n:"መስቀል"},
+ {m:4,d:29,n:"ገና"},
+ {m:5,d:11,n:"ጥምቀት"},
+ {m:8,d:23,n:"የዓድዋ ድል በዓል"}
+];
 
- parts.forEach(part => {
-  if (part.type !== "literal") {
-   result[part.type] = Number(part.value);
-  }
+function leap(y){return y%4===3}
+function daysInMonth(y,m){
+ return m===13?(leap(y)?6:5):30;
+}
+
+function ethToJdn(y,m,d){
+ return 1724221+365*(y-1)+Math.floor(y/4)+
+ 30*(m-1)+d-1;
+}
+
+function jdnToEth(j){
+ let r=j-1724221;
+ let era=Math.floor(r/1461);
+ let rem=r%1461;
+ let y=4*era+Math.floor(rem/365);
+ let day=rem%365;
+ if(y%4===0 && rem===1460) day=365;
+ else if(rem===1460)y--;
+ return {
+ year:y+1,
+ month:Math.floor(day/30)+1,
+ day:day%30+1
+ };
+}
+
+function gregToJdn(y,m,d){
+ let a=Math.floor((14-m)/12);
+ let yy=y+4800-a;
+ let mm=m+12*a-3;
+ return d+Math.floor((153*mm+2)/5)+
+ 365*yy+Math.floor(yy/4)-
+ Math.floor(yy/100)+Math.floor(yy/400)-32045;
+}
+
+function jdnToGreg(j){
+ let a=j+32044;
+ let b=Math.floor((4*a+3)/146097);
+ let c=a-Math.floor(146097*b/4);
+ let d=Math.floor((4*c+3)/1461);
+ let e=c-Math.floor(1461*d/4);
+ let m=Math.floor((5*e+2)/153);
+ return {
+ day:e-Math.floor((153*m+2)/5)+1,
+ month:m+3-12*Math.floor(m/10),
+ year:100*b+d-4800+Math.floor(m/10)
+ };
+}
+
+function formatEth(e){
+ return `${e.year} ${months[e.month-1]} ${e.day}`;
+}
+
+function gregDate(y,m,d){
+ return new Date(Date.UTC(y,m-1,d));
+}
+
+let now=new Date();
+let today=jdnToEth(gregToJdn(
+ now.getFullYear(),now.getMonth()+1,now.getDate()
+));
+
+let viewYear=today.year;
+let viewMonth=today.month;
+
+function renderToday(){
+ document.getElementById("todayEth").textContent=formatEth(today);
+ document.getElementById("todayGreg").textContent=
+ `Gregorian: ${now.toLocaleDateString()}`;
+}
+
+function renderCalendar(){
+ let title=document.getElementById("monthTitle");
+ title.textContent=months[viewMonth-1]+" "+viewYear;
+
+ let cal=document.getElementById("calendar");
+ cal.innerHTML="";
+
+ weekdays.forEach(w=>{
+ let el=document.createElement("div");
+ el.className="cell week";
+ el.textContent=w;
+ cal.appendChild(el);
  });
 
- return result;
-}
+ let first=new Date(ethToJdn(viewYear,viewMonth,1)-2440588);
+ let offset=new Date(Date.UTC(
+ first.getUTCFullYear(),first.getUTCMonth(),first.getUTCDate()
+ )).getUTCDay();
 
-function ethDate(date) {
- const p = getParts(date);
- return `${p.day} ${months[p.month - 1]} ${p.year}`;
-}
-
-let viewDate = new Date();
-let selectedDate = new Date();
-
-function startOfMonth(date) {
- const p = getParts(date);
- const d = new Date(date);
- d.setDate(d.getDate() - p.day + 1);
- return d;
-}
-
-function getMonthLength(start) {
- const first = getParts(start);
-
- for (let i = 1; i <= 31; i++) {
-  const d = new Date(start);
-  d.setDate(d.getDate() + i);
-
-  const p = getParts(d);
-
-  if (p.month !== first.month ||
-      p.year !== first.year) {
-   return i;
-  }
+ for(let i=0;i<offset;i++){
+ let blank=document.createElement("div");
+ cal.appendChild(blank);
  }
 
- return 30;
-}
+ for(let d=1;d<=daysInMonth(viewYear,viewMonth);d++){
+ let el=document.createElement("div");
+ el.className="cell";
+ let isToday=viewYear===today.year&&
+ viewMonth===today.month&&d===today.day;
 
-function renderCalendar() {
- const start = startOfMonth(viewDate);
- const p = getParts(start);
+ if(isToday)el.classList.add("today-date");
 
- document.getElementById("monthTitle").textContent =
-  months[p.month - 1] + " " + p.year;
+ let holiday=holidays.find(h=>h.m===viewMonth&&h.d===d);
+ if(holiday)el.classList.add("holiday");
 
- const calendar = document.getElementById("calendar");
- calendar.innerHTML = "";
+ el.innerHTML=`${d}${holiday?
+ '<span class="small">'+holiday.n+'</span>':''}`;
 
- const offset = start.getDay();
-
- for (let i = 0; i < offset; i++) {
-  const empty = document.createElement("span");
-  calendar.appendChild(empty);
+ cal.appendChild(el);
  }
 
- const total = getMonthLength(start);
-
- for (let day = 1; day <= total; day++) {
-  const date = new Date(start);
-  date.setDate(start.getDate() + day - 1);
-
-  const button = document.createElement("button");
-  button.textContent = day;
-
-  if (date.toDateString() === new Date().toDateString()) {
-   button.classList.add("today");
-  }
-
-  if (date.toDateString() === selectedDate.toDateString()) {
-   button.classList.add("selected");
-  }
-
-  button.onclick = function() {
-   selectedDate = date;
-   document.getElementById("converted").textContent =
-    ethDate(date) + " | " +
-    date.toLocaleDateString();
-
-   renderCalendar();
-  };
-
-  calendar.appendChild(button);
- }
+ document.getElementById("monthSelect").value=viewMonth;
+ document.getElementById("yearSelect").value=viewYear;
 }
 
-function changeMonth(direction) {
- const start = startOfMonth(viewDate);
-
- start.setDate(
-  start.getDate() + direction * 30
- );
-
- viewDate = start;
+function changeMonth(n){
+ viewMonth+=n;
+ if(viewMonth>13){viewMonth=1;viewYear++}
+ if(viewMonth<1){viewMonth=13;viewYear--}
  renderCalendar();
 }
 
-function showToday() {
- const today = new Date();
-
- document.getElementById("today").textContent =
-  ethDate(today);
-
- document.getElementById("gregorian").textContent =
-  today.toLocaleDateString("en-GB", {
-   dateStyle: "full"
-  });
-
- viewDate = today;
- selectedDate = today;
+function goToday(){
+ viewYear=today.year;
+ viewMonth=today.month;
  renderCalendar();
 }
 
-document.getElementById("dateInput").value =
- new Date().toISOString().slice(0, 10);
+function selectMonth(){
+ viewMonth=Number(document.getElementById("monthSelect").value);
+ renderCalendar();
+}
 
-document.getElementById("dateInput").addEventListener(
- "change",
- function() {
-  if (!this.value) return;
+function selectYear(){
+ let y=Number(document.getElementById("yearSelect").value);
+ if(y<1)return alert("Enter a valid year");
+ viewYear=y;
+ renderCalendar();
+}
 
-  const date = new Date(this.value + "T12:00:00");
+function convertToGreg(){
+ let y=Number(document.getElementById("ey").value);
+ let m=Number(document.getElementById("em").value);
+ let d=Number(document.getElementById("ed").value);
 
-  document.getElementById("converted").textContent =
-   ethDate(date);
- }
-);
+ if(!y||m<1||m>13||d<1||d>daysInMonth(y,m))
+ return alert("Please enter a valid Ethiopian date");
 
-showToday();
+ let g=jdnToGreg(ethToJdn(y,m,d));
+ document.getElementById("gregResult").textContent=
+ `Gregorian Date: ${g.year}-${g.month}-${g.day}`;
+}
+
+function convertToEth(){
+ let y=Number(document.getElementById("gy").value);
+ let m=Number(document.getElementById("gm").value);
+ let d=Number(document.getElementById("gd").value);
+ let dt=gregDate(y,m,d);
+
+ if(!y||m<1||m>12||d<1||
+ dt.getUTCFullYear()!==y||
+ dt.getUTCMonth()+1!==m||dt.getUTCDate()!==d)
+ return alert("Please enter a valid Gregorian date");
+
+ let e=jdnToEth(gregToJdn(y,m,d));
+ document.getElementById("ethResult").textContent=
+ "Ethiopian Date: "+formatEth(e);
+}
+
+function renderHolidays(){
+ document.getElementById("holidays").innerHTML=
+ holidays.map(h=>`<p>🔴 ${months[h.m-1]} ${h.d} — ${h.n}</p>`).join("");
+}
+
+months.forEach((m,i)=>{
+ let a=document.createElement("option");
+ a.value=i+1;a.textContent=m;
+ document.getElementById("monthSelect").appendChild(a);
+
+ let b=a.cloneNode(true);
+ document.getElementById("em").appendChild(b);
+});
+
+renderToday();
+renderCalendar();
+renderHolidays();
 </script>
-
 </body>
 </html>
