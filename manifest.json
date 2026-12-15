@@ -1,0 +1,13 @@
+{
+  "background_color": "#1d7333",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Ethiopia Clander",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Clander",
+  "start_url": "/",
+  "theme_color": "rgb(0, 0, 0)",
+  "id": "Ethiopia -clander",
+  "description": "Ethiopian Calendar web application with dates and converter."
+}
