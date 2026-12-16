@@ -33,3 +33,12 @@ function refreshAll(){document.getElementById('statEvents').textContent=events.l
 function saveSettings(){localStorage.setItem('ethiopianCalendarLanguage',document.getElementById('language').value);toast('Settings saved')}
 function clearEvents(){if(!confirm('Delete all saved events? This cannot be undone.'))return;events=[];save();toast('All events deleted')}
 fillMonths();renderHeader();refreshAll();document.getElementById('eventYear').value=today.year;document.getElementById('eventMonth').value=today.month;document.getElementById('quickYear').value=today.year;document.getElementById('quickMonth').value=today.month;document.getElementById('quickDay').value=today.day;document.getElementById('language').value=localStorage.getItem('ethiopianCalendarLanguage')||'en';
+
+
+// PWA offline support
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("Service worker registration failed:", error));
+  });
+}
