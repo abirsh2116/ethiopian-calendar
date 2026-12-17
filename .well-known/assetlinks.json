@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.abirsh2116.twa",
+      "sha256_cert_fingerprints": [
+        "AB:E5:86:29:9B:29:8E:06:C6:54:91:E9:95:A0:07:09:03:10:E4:BF:08:80:FC:FD:D3:0E:FA:05:72:42:10:C7"
+      ]
+    }
+  }
+]
